@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+SneakerStore – Full Setup & E2E Testing Guide
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This document explains the complete setup process, project flow and E2E testing.
 
-## Get started
+1. Project Setup (Expo + Expo Router)
 
-1. Install dependencies
+Step 1: Create Project
+npx create-expo-app SneakerStore
+cd SneakerStore
 
-   ```bash
-   npm install
-   ```
+Step 2: Install Dependencies
+npm install expo-router
+npm install axios
+npm install @react-native-async-storage/async-storage
+npm install nativewind tailwindcss
+npm install @expo/vector-icons
 
-2. Start the app
+Step 3: Enable Expo Router
+In package.json:
+"main": "expo-router/entry"
 
-   ```bash
-   npx expo start
-   ```
+In app.json plugins:
+"plugins": ["expo-router"]
 
-In the output, you'll find options to open the app in a
+2. Folder Structure
+app/
+  _layout.tsx
+  index.tsx
+  product/[id].tsx
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+components/
+  ProductCard.tsx
+  ProductCardSkeleton.tsx
+  ProductDetailSkeleton.tsx
+  SearchBar.tsx
+  StarRating.tsx
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+hooks/
+  useProducts.ts
 
-## Get a fresh project
+services/
+  api.ts
 
-When you're ready, run:
+types/
+  index.ts
 
-```bash
-npm run reset-project
-```
+3. API Integration
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Base API: https://fakestoreapi.com
+Environment file: EXPO_PUBLIC_API_URL=https://fakestoreapi.com
 
-## Learn more
+Features:
+• Axios instance
+• Request/Response interceptors
+• 1 hour cache
+• Offline fallback
+• AsyncStorage support
 
-To learn more about developing your project with Expo, look at the following resources:
+4. App Flow
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Home Screen
+• Fetch products
+• Search filtering
+• Pull-to-refresh
+• Offline banner
+• Skeleton loader
 
-## Join the community
+Product Detail Screen
+• Fetch product by ID
+• Image preview
+• Animated entry
+• Read more toggle
+• Add to cart
+• Rating system
 
-Join our community of developers creating universal apps.
+5. E2E Testing Flow
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+We test:
+1. App Launch
+2. Products Load
+3. Search Feature
+4. Open Product Detail
+5. Add To Cart
+6. Go Back to Home
